@@ -1,20 +1,12 @@
-import time
+"""Практика: цикл vs NumPy (сумма, статистики, векторизация, clipping)."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
 import numpy as np
 
-
-def measure(fn, x, repeat=3):
-    best = float("inf")
-    result = None
-    
-    for _ in range(repeat):
-        t0 = time.perf_counter()
-        result = fn(x)
-        t1 = time.perf_counter()
-        
-        if t1 - t0 < best:
-            best = t1 - t0
-            
-    return result, best
+from lib.bench import measure
 
 
 def task1():
@@ -32,7 +24,7 @@ def task1():
         return a.sum()
 
     rng = np.random.default_rng(42)
-    
+
     for n in (10**5, 10**6, 10**7):
         a = rng.normal(size=n)
         r_loop, t_loop = measure(loop_sum, a)
@@ -54,16 +46,16 @@ def task2():
         s = 0.0
         for x in a:
             s += x
-            
+
         mean = s / n
         sq = 0.0
-        
+
         for x in a:
             d = x - mean
             sq += d * d
-            
+
         std = (sq / n) ** 0.5
-        
+
         return mean, std
 
     def numpy_mean_std(a):
@@ -91,11 +83,11 @@ def task3():
 
     def loop_transform(a):
         out = np.empty(len(a))
-        
+
         for i in range(len(a)):
             x = a[i]
             out[i] = np.sin(x) + x * x
-            
+
         return out
 
     def numpy_transform(a):
@@ -121,19 +113,19 @@ def task4():
 
     def loop_clip(a):
         out = np.empty(len(a))
-        
+
         for i in range(len(a)):
             x = a[i]
-            
+
             if x < 0:
                 out[i] = 0
-                
+
             elif x > 1:
                 out[i] = 1
-                
+
             else:
                 out[i] = x
-                
+
         return out
 
     def numpy_clip(a):
@@ -152,12 +144,14 @@ def task4():
     print(f"ускорение: {t_loop/t_np:.1f}x")
     print(f"совпадает: {np.allclose(r_loop, r_np)}")
     print(f"элементов изменено: {changed} из {len(a)}")
-    print()
+    print("")
+
 
 def main():
     task1()
     task2()
     task3()
     task4()
+
 
 main()
