@@ -1,4 +1,5 @@
 """Практика: МНК-аппроксимация — влияние выброса на линейную регрессию."""
+
 import os
 import sys
 
@@ -55,9 +56,17 @@ def main():
     # — 5. Сводная таблица ————————————————
     print(f"\n{'Случай':>15} | {'a':>8} | {'b':>8} | {'R^2':>8} | {'RMSE':>8}")
     print("-" * 58)
-    print(f"{'С выбросом':>15} | {a_all:>8.4f} | {b_all:>8.4f} | {r2_all:>8.4f} | {rmse_all:>8.4f}")
-    print(f"{'Без выброса':>15} | {a_clean:>8.4f} | {b_clean:>8.4f} | {r2_clean:>8.4f} | {rmse_clean:>8.4f}")
-    print(f"{'Истина':>15} | {3.0:>8.4f} | {2.0:>8.4f} | {'—':>8} | {1.5:>8.4f}")
+    print(
+        f"{'С выбросом':>15} | {a_all:>8.4f} | {b_all:>8.4f} | "
+        f"{r2_all:>8.4f} | {rmse_all:>8.4f}"
+    )
+    print(
+        f"{'Без выброса':>15} | {a_clean:>8.4f} | {b_clean:>8.4f} | "
+        f"{r2_clean:>8.4f} | {rmse_clean:>8.4f}"
+    )
+    print(
+        f"{'Истина':>15} | {3.0:>8.4f} | {2.0:>8.4f} | {'—':>8} | {1.5:>8.4f}"
+    )
 
     print(f"\nОстаток в точке выброса (с выбросом): {residuals_all[14]:.4f}")
 
@@ -65,19 +74,21 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
     # левый: остатки с выбросом
-    axes[0].scatter(y_pred_all, residuals_all, alpha=0.6, color='crimson')
-    axes[0].axhline(0, color='black', lw=1, linestyle='--')
-    axes[0].set_xlabel('прогноз ý')
-    axes[0].set_ylabel('остаток у - ý')
-    axes[0].set_title('Остатки: с выбросом')
+    axes[0].scatter(y_pred_all, residuals_all, alpha=0.6, color="crimson")
+    axes[0].axhline(0, color="black", lw=1, linestyle="--")
+    axes[0].set_xlabel("прогноз ý")
+    axes[0].set_ylabel("остаток у - ý")
+    axes[0].set_title("Остатки: с выбросом")
     axes[0].grid(True, alpha=0.3)
 
     # правый: остатки без выброса
-    axes[1].scatter(y_pred_clean, residuals_clean, alpha=0.6, color='steelblue')
-    axes[1].axhline(0, color='black', lw=1, linestyle='--')
-    axes[1].set_xlabel('прогноз ý')
-    axes[1].set_ylabel('остаток у - ý')
-    axes[1].set_title('Остатки: без выброса')
+    axes[1].scatter(
+        y_pred_clean, residuals_clean, alpha=0.6, color="steelblue"
+    )
+    axes[1].axhline(0, color="black", lw=1, linestyle="--")
+    axes[1].set_xlabel("прогноз ý")
+    axes[1].set_ylabel("остаток у - ý")
+    axes[1].set_title("Остатки: без выброса")
     axes[1].grid(True, alpha=0.3)
 
     plt.tight_layout()
