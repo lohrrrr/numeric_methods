@@ -1,4 +1,5 @@
 """Практика: метод Якоби — сходимость при разной диагональной доминантности."""
+
 import os
 import sys
 
@@ -18,13 +19,13 @@ def plot_convergence(journal):
 
     fig, axes = plt.subplots(1, 2, figsize=(13, 5))
 
-    axes[0].semilogy(iters, residuals, 'o-', color='steelblue', lw=2)
+    axes[0].semilogy(iters, residuals, "o-", color="steelblue", lw=2)
     axes[0].set_xlabel("Итерация")
     axes[0].set_ylabel(r"$|Ax^{(k)} - b|$")
     axes[0].set_title("Невязка")
     axes[0].grid(True, alpha=0.3)
 
-    axes[1].semilogy(iters, steps, 's-', color='crimson', lw=2)
+    axes[1].semilogy(iters, steps, "s-", color="crimson", lw=2)
     axes[1].set_xlabel("Итерация")
     axes[1].set_ylabel(r"$|x^{(k)} - x^{(k-1)}|$")
     axes[1].set_title("Шаг")
@@ -37,23 +38,32 @@ def plot_convergence(journal):
 # Задача 1 три системы 3*3 с одной правой частью
 b1 = np.array([6, 25, -11], dtype=float)
 
-A1 = np.array([
-    [10, -1,  2],
-    [ -1, 11, -1],
-    [  2, -1, 10],
-], dtype=float)
+A1 = np.array(
+    [
+        [10, -1, 2],
+        [-1, 11, -1],
+        [2, -1, 10],
+    ],
+    dtype=float,
+)
 
-A2 = np.array([
-    [ 5, -1,  2],
-    [-1,  6, -1],
-    [ 2, -1,  5],
-], dtype=float)
+A2 = np.array(
+    [
+        [5, -1, 2],
+        [-1, 6, -1],
+        [2, -1, 5],
+    ],
+    dtype=float,
+)
 
-A3 = np.array([
-    [ 3, -1,  2],
-    [-1,  4, -1],
-    [ 2, -1,  3],
-], dtype=float)
+A3 = np.array(
+    [
+        [3, -1, 2],
+        [-1, 4, -1],
+        [2, -1, 3],
+    ],
+    dtype=float,
+)
 
 systems = [("A1", A1), ("A2", A2), ("A3", A3)]
 
@@ -74,9 +84,11 @@ def main():
             diag = abs(A[i, i])
             off = np.sum(np.abs(A[i])) - diag
 
-            print(f" строка {i+1}: |{A[i, i]:+.1f}| = {diag:.1f}, "
-                  f"сумма остальных = {off:.1f}, "
-                  f"{'OK' if diag > off else 'ПЛОХО'}")
+            print(
+                f" строка {i + 1}: |{A[i, i]:+.1f}| = {diag:.1f}, "
+                f"сумма остальных = {off:.1f}, "
+                f"{'OK' if diag > off else 'ПЛОХО'}"
+            )
 
         x, journal, status = jacobi(A, b1, eps=1e-10, max_iter=1000)
         journals[name] = journal
@@ -106,12 +118,12 @@ def main():
         print(f"{name:<8} {rho:<12.6f} {iters:<10} {k_theory:<10.1f}")
 
     fig, ax = plt.subplots(figsize=(10, 6))
-    colors = ['steelblue', 'crimson', 'seagreen']
+    colors = ["steelblue", "crimson", "seagreen"]
 
     for (name, journal), color in zip(journals.items(), colors):
         iters = [r["iter"] for r in journal]
         residuals = [r["residual"] for r in journal]
-        ax.semilogy(iters, residuals, 'o-', color=color, lw=2, label=name)
+        ax.semilogy(iters, residuals, "o-", color=color, lw=2, label=name)
 
     ax.set_xlabel("Итерация")
     ax.set_ylabel(r"$|Ax^{(k)} - b|$")
