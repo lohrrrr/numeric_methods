@@ -1,0 +1,37 @@
+import numpy as np
+
+# Perfecto da medo kudo
+
+A = np.array([[0.0001, 1.0], [1.0, 1.0]])
+b= np.array([1.0, 2.0])
+
+x_exact = np.linalg.solve(A, b)
+print(x_exact)
+
+# Sol1
+
+M1 = np.array([[0.0001, 1.0, 1.0], [1.0, 1.0, 2.0]])
+k1 = M1[1, 0] / M1[0, 0]
+M1[1] = M1[1] - k1 * M1[0]
+
+y1 = M1[1, 2] / M1[1, 1]
+x1 = (M1[0, 2] - M1[0, 1] * y1) / M1[0, 0]
+sol1 = np.array([x1, y1])
+
+print(sol1)
+
+# Sol2
+
+M2 = np.array([1.0, 1.0, 2.0], [0.0001, 1.0, 1.0])
+k2 = M2[1, 0] / M2[0, 0]
+M2[1] = M2[1] - k2 * M2[0]
+
+y2 = M2[1, 2] / M2[1, 1]
+x2 = (M2[0, 2] - M2[0, 1])
+sol2 = np.array([x2, y2])
+
+print("без глав")
+print(np.abs(x_exact - sol1))
+
+print("с глав")
+print(np.abs(x_exact - sol2))
